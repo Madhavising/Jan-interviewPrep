@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notes app</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <form id="notesForm">
+      <input id="search" type="text" placeholder="Search notes" />
+      <input id="title" type="text" placeholder="Enter title" />
+      <input id="note" type="text" placeholder="Write your note" />
+      <button id="addBtn" type="submit">Add</button>
+      <button id="delBtn" type="button">Delete All Notes</button>
+    </form>
+    <ul id="notesection"></ul>
+
+    <script>
+      const notesForm = document.getElementById("notesForm");
+      const search = document.getElementById("search");
+      const titleInput = document.getElementById("title");
+      const noteInput = document.getElementById("note");
+      const delBtn = document.getElementById("delBtn");
+      const notesection = document.getElementById("notesection");
+
+      notesForm.addEventListener("submit", addNote);
+      delBtn.addEventListener("click", deleteAllNotes);
+      search.addEventListener("input", renderNotes);
+
+      renderNotes();
+
+      function addNote(e) {
+        e.preventDefault();
+
+        if (!titleInput.value.trim() || !noteInput.value.trim()) return;
+
+        const notes = getNotes();
+        notes.push({
+          title: titleInput.value.trim(),
+          text: noteInput.value.trim(),
+        });
+
+        saveNotes(notes);
+        titleInput.value = "";
+        noteInput.value = "";
+        renderNotes();
+      }
+
+      function deleteAllNotes() {
+        localStorage.removeItem("notes");
+        renderNotes();
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem("notes", JSON.stringify(notes));
+      }
+
+      function getNotes() {
+        return JSON.parse(localStorage.getItem("notes")) || [];
+      }
+
+      function renderNotes() {
+        const notes = getNotes();
+        const query = search.value.toLowerCase();
+        notesection.innerHTML = "";
+
+        notes
+          .filter(
+            (note) =>
+              note.title.toLowerCase().includes(query) ||
+              note.text.toLowerCase().includes(query),
+          )
+          .forEach((note) => {
+            const li = document.createElement("li");
+            li.innerHTML = `<strong>${note.title}</strong><br>${note.text}`;
+            notesection.appendChild(li);
+          });
+      }
+    </script>
+  </body>
+</html>

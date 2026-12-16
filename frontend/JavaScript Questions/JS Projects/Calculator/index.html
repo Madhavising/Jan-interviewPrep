@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Calculator</h1>
+    <form id="form">
+      <input type="text" id="input" placeholder="Enter Here" />
+    </form>
+    <div class="buttons-grid">
+      <button id="clear">AC</button>
+      <button id="delete">DEL</button>
+      <button id="div">÷</button>
+      <button id="mul">x</button>
+      <button id="7">7</button>
+      <button id="8">8</button>
+      <button id="9">9</button>
+      <button id="sub">-</button>
+      <button id="4">4</button>
+      <button id="5">5</button>
+      <button id="6">6</button>
+      <button id="add">+</button>
+      <button id="1">1</button>
+      <button id="2">2</button>
+      <button id="3">3</button>
+      <button id="equal">=</button>
+      <button id="0">0</button>
+      <button id="dot">.</button>
+    </div>
+
+    <script>
+      const inputField = document.getElementById("input");
+      const form = document.getElementById("form");
+      const buttons = document.querySelector(".buttons-grid");
+      console.log(buttons.children);
+
+      form.addEventListener("submit", (e) => e.preventDefault());
+
+      buttons.addEventListener("click", (e) => {
+        const button = e.target;
+
+        const id = button.id;
+        const value = button.textContent;
+
+        if (id === "clear") {
+          inputField.value = "";
+        } else if (id === "delete") {
+          inputField.value = inputField.value.slice(0, -1);
+        } else if (id === "equal") {
+          try {
+            const sanitized = inputField.value
+              .replace(/x/g, "*")
+              .replace(/÷/g, "/");
+            inputField.value = eval(sanitized);
+          } catch {
+            inputField.value = "Error";
+          }
+        } else {
+          inputField.value += value;
+        }
+      });
+    </script>
+  </body>
+</html>

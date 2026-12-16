@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expenses Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Expenses Tracker</h1>
+
+    <form id="expenseForm">
+      <input type="text" id="expenseName" placeholder="Enter expense name" />
+      <input type="number" id="expenseAmount" placeholder="Enter amount" />
+      <p id="currentTime"></p>
+      <button type="submit" id="addExpense">Add Expense</button>
+      <button type="button" id="delExpenses">Delete All Expenses</button>
+    </form>
+
+    <h2>Your Total Expenses: <span id="totalAmount"></span></h2>
+    <h3>All Expenses</h3>
+    <ul id="expenseList"></ul>
+
+    <script>
+      const expenseForm = document.getElementById("expenseForm");
+      const expenseName = document.getElementById("expenseName");
+      const expenseAmount = document.getElementById("expenseAmount");
+      const addBtn = document.getElementById("addExpense");
+      const expenseList = document.getElementById("expenseList");
+      const totalAmount = document.getElementById("totalAmount");
+      const currentTime = document.getElementById("currentTime");
+      const delExp = document.getElementById("delExpenses");
+
+      renderExpenses();
+      expenseForm.addEventListener("submit", addExpense);
+
+      delExp.addEventListener("click", () => {
+        localStorage.removeItem("expenses");
+        renderExpenses();
+        showTotalExpenses();
+      });
+
+      function addExpense(e) {
+        e.preventDefault();
+
+        let data = getExpenses();
+        if (
+          expenseName.value.trim() === "" ||
+          expenseAmount.value.trim() === ""
+        ) {
+          return;
+        }
+        let expense = {
+          name: expenseName.value,
+          amount: Number(expenseAmount.value),
+          time: new Date().toLocaleString(),
+        };
+        data.push(expense);
+        saveExpenses(data);
+        renderExpenses();
+
+        expenseName.value = "";
+        expenseAmount.value = "";
+      }
+
+      function getExpenses() {
+        const expenses = localStorage.getItem("expenses");
+        return expenses ? JSON.parse(expenses) : [];
+      }
+
+      function saveExpenses(data) {
+        localStorage.setItem("expenses", JSON.stringify(data));
+      }
+
+      function renderExpenses() {
+        const data = getExpenses();
+        expenseList.innerHTML = "";
+        data.forEach((expense) => {
+          const li = document.createElement("li");
+          const name = document.createElement("span");
+          const amount = document.createElement("span");
+          const time = document.createElement("span");
+
+          li.classList.add("expense-item");
+          name.classList.add("expense-name");
+          amount.classList.add("expense-amount");
+          time.classList.add("expense-time");
+
+          name.innerText = expense.name;
+          amount.innerText = `₹${expense.amount}`;
+          time.innerText = expense.time;
+          li.appendChild(name);
+          li.appendChild(amount);
+          li.appendChild(time);
+
+          expenseList.appendChild(li);
+          showTotalExpenses();
+        });
+      }
+
+      showTotalExpenses();
+
+      function showTotalExpenses() {
+        const data = getExpenses();
+        let total = 0;
+        console.log(data);
+        data.forEach((expense) => {
+          total += Number(expense.amount);
+        });
+        totalAmount.innerText = `₹${total}`;
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+
+<!-- saved from url=(0038)data:text/html, <html contenteditable> -->
+<html contenteditable=""><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252"></head><body><li data-start="150" data-end="241"><p data-start="152" data-end="241"><strong data-start="156" data-end="171">HTML parser</strong> in the rendering engine reads HTML <strong data-start="207" data-end="238">line by line, top to bottom</strong>.</p>
+</li>
+<li data-start="242" data-end="301">
+<p data-start="244" data-end="301">It turns each tag into a <strong data-start="269" data-end="281">DOM node</strong> (tree structure).</p>
+</li>
+<li data-start="302" data-end="368">
+<p data-start="304" data-end="368">Normally this continues smoothly until the whole DOM is built.</p></li><li data-start="302" data-end="368"><p data-start="304" data-end="368"><br></p></li><li data-start="302" data-end="368"><p data-start="304" data-end="368">Inside Rendering engine we have HTML PARSER, CSS parser</p></li><li data-start="302" data-end="368"><p data-start="304" data-end="368"><br></p></li><li data-start="302" data-end="368"><p data-start="304" data-end="368"><h2 data-start="125" data-end="158">Role of the <strong data-start="143" data-end="158">HTML Parser</strong></h2>
+<ul data-start="159" data-end="650">
+<li data-start="159" data-end="242">
+<p data-start="161" data-end="242">The <strong data-start="165" data-end="186">HTML parser’s job</strong> is <strong data-start="190" data-end="239">only to read HTML text and build the DOM tree</strong>.</p>
+</li>
+<li data-start="243" data-end="452">
+<p data-start="245" data-end="278">When it encounters elements like:</p>
+<pre class="overflow-visible!" data-start="281" data-end="392"><div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary"><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-html"><span><span><span class="hljs-tag">&lt;<span class="hljs-name">img</span></span></span><span> </span><span><span class="hljs-attr">src</span></span><span>=</span><span><span class="hljs-string">"pic.png"</span></span><span>&gt;
+</span><span><span class="hljs-tag">&lt;<span class="hljs-name">link</span></span></span><span> </span><span><span class="hljs-attr">rel</span></span><span>=</span><span><span class="hljs-string">"stylesheet"</span></span><span> </span><span><span class="hljs-attr">href</span></span><span>=</span><span><span class="hljs-string">"style.css"</span></span><span>&gt;
+</span><span><span class="hljs-tag">&lt;<span class="hljs-name">script</span></span></span><span> </span><span><span class="hljs-attr">src</span></span><span>=</span><span><span class="hljs-string">"app.js"</span></span><span>&gt;</span><span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span></span></span><span>&gt;
+</span></span></code></div></div></pre>
+<p data-start="395" data-end="452">it <strong data-start="398" data-end="449">does not fetch or render those resources itself</strong>.</p>
+</li>
+<li data-start="453" data-end="650">
+<p data-start="455" data-end="469">Instead, it:</p>
+<ol data-start="472" data-end="650">
+<li data-start="472" data-end="545">
+<p data-start="475" data-end="545"><strong data-start="475" data-end="494">Adds a DOM node</strong> for the element (<code data-start="512" data-end="519">&lt;img&gt;</code>, <code data-start="521" data-end="529">&lt;link&gt;</code>, <code data-start="531" data-end="541">&lt;script&gt;</code>).</p>
+</li>
+<li data-start="548" data-end="650">
+<p data-start="551" data-end="650"><strong data-start="551" data-end="610">Notifies the browser’s resource loader / network engine</strong> that these external files are needed.</p>
+</li>
+</ol>
+</li>
+</ul>
+<hr data-start="652" data-end="655">
+<h2 data-start="657" data-end="698">&#128313; Who Actually Handles the Resources?</h2>
+<ul data-start="699" data-end="1359">
+<li data-start="699" data-end="928">
+<p data-start="701" data-end="714"><strong data-start="701" data-end="712">Images:</strong></p>
+<ul data-start="717" data-end="928">
+<li data-start="717" data-end="759">
+<p data-start="719" data-end="759">The <strong data-start="723" data-end="741">network engine</strong> downloads them.</p>
+</li>
+<li data-start="762" data-end="868">
+<p data-start="764" data-end="868">The <strong data-start="768" data-end="794">image decoder/renderer</strong> (part of the rendering engine) decodes formats (JPEG, PNG, WebP, etc.).</p>
+</li>
+<li data-start="871" data-end="928">
+<p data-start="873" data-end="928">The <strong data-start="877" data-end="897">rendering engine</strong> paints them into the layout.</p>
+</li>
+</ul>
+</li>
+<li data-start="930" data-end="1070">
+<p data-start="932" data-end="942"><strong data-start="932" data-end="940">CSS:</strong></p>
+<ul data-start="945" data-end="1070">
+<li data-start="945" data-end="993">
+<p data-start="947" data-end="993">The <strong data-start="951" data-end="969">network engine</strong> fetches the CSS file.</p>
+</li>
+<li data-start="996" data-end="1070">
+<p data-start="998" data-end="1070">The <strong data-start="1002" data-end="1016">CSS parser</strong> (inside the rendering engine) builds the <strong data-start="1058" data-end="1067">CSSOM</strong>.</p>
+</li>
+</ul>
+</li>
+<li data-start="1072" data-end="1239">
+<p data-start="1074" data-end="1091"><strong data-start="1074" data-end="1089">JavaScript:</strong></p>
+<ul data-start="1094" data-end="1239">
+<li data-start="1094" data-end="1141">
+<p data-start="1096" data-end="1141">The <strong data-start="1100" data-end="1118">network engine</strong> fetches the JS file.</p>
+</li>
+<li data-start="1144" data-end="1239">
+<p data-start="1146" data-end="1239">The <strong data-start="1150" data-end="1171">JavaScript engine</strong> (V8, SpiderMonkey, etc.) parses, compiles (JIT), and executes it.</p>
+</li>
+</ul>
+</li>
+<li data-start="1241" data-end="1359">
+<p data-start="1243" data-end="1269"><strong data-start="1243" data-end="1267">Fonts, Videos, etc.:</strong></p>
+<ul data-start="1272" data-end="1359">
+<li data-start="1272" data-end="1359">
+<p data-start="1274" data-end="1359">Also handled by specialized <strong data-start="1302" data-end="1324">decoders/renderers</strong> built into the rendering engine.</p>
+</li>
+</ul>
+</li>
+</ul><br></p></li></body></html>

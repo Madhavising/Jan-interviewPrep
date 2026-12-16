@@ -1,0 +1,11 @@
+#light-bulb {
+    height: 50px;
+    width: 100px;
+    border-radius: 5px;
+    background-color: grey;
+    margin-bottom: 10px;
+}
+
+#light-bulb.on {
+    background-color: red;
+}

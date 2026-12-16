@@ -1,0 +1,125 @@
+/* ===== Reset & Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f1f5f9;
+    /* slate-100 */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 16px;
+    color: #0f172a;
+    /* slate-900 */
+}
+
+/* ===== Form Card ===== */
+#notesForm {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ===== Inputs ===== */
+#notesForm input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5f5;
+    /* slate-300 */
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+#notesForm input:focus {
+    border-color: #6366f1;
+    /* indigo-500 */
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
+}
+
+/* Search input */
+#search {
+    background: #f8fafc;
+    /* slate-50 */
+}
+
+/* ===== Buttons ===== */
+#notesForm button {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+/* Add button */
+#notesForm button[type="submit"] {
+    background: #6366f1;
+    /* indigo-500 */
+    color: #ffffff;
+}
+
+#notesForm button[type="submit"]:hover {
+    background: #4f46e5;
+    /* indigo-600 */
+}
+
+/* Delete button */
+#delBtn {
+    background: #fee2e2;
+    /* red-100 */
+    color: #b91c1c;
+    /* red-700 */
+}
+
+#delBtn:hover {
+    background: #fecaca;
+    /* red-200 */
+}
+
+#notesForm button:active {
+    transform: scale(0.97);
+}
+
+/* ===== Notes Section ===== */
+#notesection {
+    width: 100%;
+    max-width: 420px;
+    list-style: none;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ===== Note Card ===== */
+#notesection li {
+    background: #ffffff;
+    padding: 14px 16px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#notesection li strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #1e293b;
+    /* slate-800 */
+}

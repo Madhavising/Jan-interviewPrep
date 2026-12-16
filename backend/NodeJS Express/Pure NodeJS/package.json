@@ -1,0 +1,12 @@
+{
+  "name": "pure-nodejs",
+  "version": "1.0.0",
+  "main": "file-system.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}

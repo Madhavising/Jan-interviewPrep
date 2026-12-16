@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="card">
+      <h2>Weather App 🌤️</h2>
+
+      <form id="weatherForm">
+        <input type="text" id="input" placeholder="Enter city name" />
+        <button type="submit">Search</button>
+      </form>
+
+      <div id="result"></div>
+    </div>
+
+    <script>
+      const form = document.getElementById("weatherForm");
+      const input = document.getElementById("input");
+      const result = document.getElementById("result");
+
+      form.addEventListener("submit", getWeather);
+
+      async function getWeather(e) {
+        e.preventDefault();
+        const city = input.value.trim();
+
+        if (city === "") {
+          result.innerHTML = "Please enter a city name";
+          return;
+        }
+
+        const apiKey = "fd30624acfc56eb7206caead18f4e587";
+        const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey}`;
+
+        try {
+          const response = await fetch(url);
+          const data = await response.json();
+          console.log(data);
+
+          if (data.cod === "404") {
+            result.innerHTML = "❌ City not found";
+            return;
+          }
+          result.innerHTML = `
+      <h3>${data.name}</h3>
+      <p>🌡️ Temperature: ${data.main.temp} °C</p>
+      <p>☁️ Weather: ${data.weather[0].description}</p>
+      <p>💧 Humidity: ${data.main.humidity}%</p>
+    `;
+        } catch (error) {
+          result.innerHTML = "Something went wrong!";
+        }
+      }
+    </script>
+  </body>
+</html>

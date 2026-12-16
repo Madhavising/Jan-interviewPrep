@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To Do App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <h1>To Do App</h1>
+      <form id="form">
+        <input type="text" id="todoInput" placeholder="Enter your task" />
+        <button type="submit" id="addBtn">Add Task</button>
+        <button type="button" id="delBtn">Delete All Task</button>
+      </form>
+      <p id="message"></p>
+      <div>
+        Total Tasks:
+        <span id="totaltasks"></span>
+      </div>
+      <ul id="todoList"></ul>
+    </div>
+    <script>
+      const todoInput = document.getElementById("todoInput");
+      const todoList = document.getElementById("todoList");
+      const addBtn = document.getElementById("addBtn");
+      const message = document.getElementById("message");
+      const form = document.getElementById("form");
+      const total = document.getElementById("totaltasks");
+      const delAllBtn = document.getElementById("delBtn");
+
+      form.addEventListener("submit", addTodo);
+
+      renderTodos();
+
+      function getTodos() {
+        const todos = JSON.parse(localStorage.getItem("todos"));
+        return todos ? todos : [];
+      }
+
+      function renderTodos() {
+        todoList.innerHTML = "";
+        let todos = getTodos();
+        console.log(todos);
+        todos.map((todo) => {
+          const li = document.createElement("li");
+          li.setAttribute("id", todo.id);
+          todoList.appendChild(li);
+          li.innerText = todo.text;
+
+          const status = document.createElement("p");
+          if (todo.completed === true) {
+            status.innerText = "✅";
+          } else {
+            status.innerText = "❌";
+          }
+          li.appendChild(status);
+
+          const isDone = document.createElement("button");
+          isDone.className = "isDone";
+          isDone.innerText = "Mark Done";
+          li.appendChild(isDone);
+
+          const button = document.createElement("button");
+          button.className = "delBtn";
+          button.innerText = "Delete Task";
+          li.appendChild(button);
+        });
+        total.innerText = todos.length;
+      }
+
+      function addTodo(e) {
+        let todos = getTodos();
+        e.preventDefault();
+
+        const text = todoInput.value.trim();
+
+        if (text == "") {
+          message.innerText = "Please enter a valid task";
+          setTimeout(() => {
+            message.innerText = "";
+          }, 2000);
+          return;
+        }
+
+        const todo = {
+          id: Date.now(),
+          text: text,
+          completed: false,
+        };
+
+        todos.push(todo);
+        message.innerText = "Task Added Successfully";
+
+        setTimeout(() => {
+          message.innerText = "";
+        }, 2000);
+        saveTodo(todos);
+        renderTodos();
+        todoInput.value = "";
+      }
+
+      delAllBtn.addEventListener("click", deleteAllTasks);
+      function deleteAllTasks() {
+        localStorage.removeItem("todos");
+        renderTodos();
+      }
+
+      function saveTodo(todos) {
+        localStorage.setItem("todos", JSON.stringify(todos));
+      }
+
+      todoList.addEventListener("click", (e) => {
+        const li = e.target.closest("li");
+        if (!li) return;
+
+        const id = Number(li.id);
+        let todos = getTodos();
+
+        // DELETE ONE TASK
+        if (e.target.classList.contains("delBtn")) {
+          let todos = getTodos();
+          todos = todos.filter((todo) => todo.id !== id);
+          saveTodo(todos);
+          renderTodos();
+          return;
+        }
+
+        // TOGGLE COMPLETE
+        todos = todos.map((todo) => {
+          if (todo.id === id) {
+            todo.completed = !todo.completed;
+          }
+          return todo;
+        });
+
+        saveTodo(todos);
+        renderTodos();
+      });
+    </script>
+  </body>
+</html>

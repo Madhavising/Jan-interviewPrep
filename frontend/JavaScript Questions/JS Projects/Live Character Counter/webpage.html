@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Character Counter</title>
+  </head>
+  <body>
+    <input type="text" id="input" placeholder="Enter your text" />
+    <div>Character Count: <span id="count">0</span></div>
+    <script>
+      const input = document.getElementById("input");
+      const count = document.getElementById("count");
+      console.log(input.innerText.length);
+      input.addEventListener("input", () => {
+        count.innerText = input.value.length;
+      });
+    </script>
+  </body>
+</html>

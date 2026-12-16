@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Character Counter</title>
+  </head>
+  <body>
+    <form id="form">
+      <input type="input" id="username" placeholder="Enter username" />
+      <button type="submit">Check Input</button>
+      <p id="message"></p>
+    </form>
+    <script>
+      const input = document.getElementById("username");
+      const form = document.getElementById("form");
+      const message = document.getElementById("message");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (input.value.trim() === "") {
+          message.textContent = "Username cannot be empty";
+          message.style.color = "red";
+        } else {
+          message.textContent = "✅ Form submitted successfully!";
+          message.style.color = "green";
+        }
+      });
+    </script>
+  </body>
+</html>

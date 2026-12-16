@@ -1,0 +1,247 @@
+
+<!-- saved from url=(0038)data:text/html, <html contenteditable> -->
+<html contenteditable=""><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252"></head><body><h2 data-start="200" data-end="223">&#128257; ITERATION METHODS</h2>
+<h3 data-start="225" data-end="244">1&#65039;&#8419; <code data-start="233" data-end="244">forEach()</code></h3>
+<p data-start="245" data-end="301">&#128073; Loops through array<br data-start="267" data-end="270">
+&#128073; <strong data-start="273" data-end="301">Does NOT return anything</strong></p>
+<pre class="overflow-visible! px-0!" data-start="303" data-end="385"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-keyword">const</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>];
+
+arr.<span class="hljs-title function_">forEach</span>(<span class="hljs-function"><span class="hljs-params">num</span></span> =&gt; {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(num * <span class="hljs-number">2</span>);
+});
+</code></div></div></pre>
+<p data-start="387" data-end="398"><strong data-start="387" data-end="398">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="399" data-end="412"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!">2
+4
+6
+</code></div></div></pre>
+<p data-start="414" data-end="444">&#10060; You cannot store its result.</p>
+<hr data-start="446" data-end="449">
+<h3 data-start="451" data-end="466">2&#65039;&#8419; <code data-start="459" data-end="466">map()</code></h3>
+<p data-start="467" data-end="513">&#128073; Transforms array<br data-start="486" data-end="489">
+&#128073; <strong data-start="492" data-end="513">Returns new array</strong></p>
+<pre class="overflow-visible! px-0!" data-start="515" data-end="609"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-keyword">const</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>];
+
+<span class="hljs-keyword">const</span> result = arr.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">num</span></span> =&gt; num * <span class="hljs-number">2</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(result);
+</code></div></div></pre>
+<p data-start="611" data-end="622"><strong data-start="611" data-end="622">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="623" data-end="640"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!">[<span class="hljs-meta">2, 4, 6</span>]
+</code></div></div></pre>
+<hr data-start="642" data-end="645">
+<h3 data-start="647" data-end="665">3&#65039;&#8419; <code data-start="655" data-end="665">filter()</code></h3>
+<p data-start="666" data-end="706">&#128073; Keeps elements that satisfy condition</p>
+<pre class="overflow-visible! px-0!" data-start="708" data-end="813"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-keyword">const</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>];
+
+<span class="hljs-keyword">const</span> even = arr.<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">num</span></span> =&gt; num % <span class="hljs-number">2</span> === <span class="hljs-number">0</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(even);
+</code></div></div></pre>
+<p data-start="815" data-end="826"><strong data-start="815" data-end="826">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="827" data-end="841"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!">[<span class="hljs-meta">2, 4</span>]
+</code></div></div></pre>
+<hr data-start="843" data-end="846">
+<h3 data-start="848" data-end="869">4&#65039;&#8419; <code data-start="856" data-end="866">reduce()</code> &#128293;</h3>
+<p data-start="870" data-end="909">&#128073; Converts array into <strong data-start="893" data-end="909">single value</strong></p>
+<pre class="overflow-visible! px-0!" data-start="911" data-end="1032"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-keyword">const</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>];
+
+<span class="hljs-keyword">const</span> sum = arr.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">acc, cur</span></span>) =&gt; {
+  <span class="hljs-keyword">return</span> acc + cur;
+}, <span class="hljs-number">0</span>);
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(sum);
+</code></div></div></pre>
+<p data-start="1034" data-end="1045"><strong data-start="1034" data-end="1045">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="1046" data-end="1056"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!">10
+</code></div></div></pre>
+<p data-start="1058" data-end="1082">&#128204; <code data-start="1061" data-end="1066">acc</code> starts from <code data-start="1079" data-end="1082">0</code></p>
+<hr data-start="1084" data-end="1087">
+<h2 data-start="1089" data-end="1115">&#128269; SEARCHING / CHECKING</h2>
+<h3 data-start="1117" data-end="1133">5&#65039;&#8419; <code data-start="1125" data-end="1133">find()</code></h3>
+<p data-start="1134" data-end="1171">&#128073; Returns <strong data-start="1145" data-end="1171">first matching element</strong></p>
+<pre class="overflow-visible! px-0!" data-start="1173" data-end="1276"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-keyword">const</span> arr = [<span class="hljs-number">10</span>, <span class="hljs-number">20</span>, <span class="hljs-number">30</span>, <span class="hljs-number">40</span>];
+
+<span class="hljs-keyword">const</span> result = arr.<span class="hljs-title function_">find</span>(<span class="hljs-function"><span class="hljs-params">num</span></span> =&gt; num &gt; <span class="hljs-number">25</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(result);
+</code></div></div></pre>
+<p data-start="1278" data-end="1289"><strong data-start="1278" data-end="1289">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="1290" data-end="1300"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!">30
+</code></div></div></pre>
+<hr data-start="1302" data-end="1305">
+<h3 data-start="1307" data-end="1328">6&#65039;&#8419; <code data-start="1315" data-end="1328">findIndex()</code></h3>
+<p data-start="1329" data-end="1345">&#128073; Returns index</p>
+<pre class="overflow-visible! px-0!" data-start="1347" data-end="1434"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-keyword">const</span> arr = [<span class="hljs-number">10</span>, <span class="hljs-number">20</span>, <span class="hljs-number">30</span>, <span class="hljs-number">40</span>];
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(arr.<span class="hljs-title function_">findIndex</span>(<span class="hljs-function"><span class="hljs-params">num</span></span> =&gt; num === <span class="hljs-number">30</span>));
+</code></div></div></pre>
+<p data-start="1436" data-end="1447"><strong data-start="1436" data-end="1447">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="1448" data-end="1457"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!">2
+</code></div></div></pre>
+<hr data-start="1459" data-end="1462">
+<h3 data-start="1464" data-end="1484">7&#65039;&#8419; <code data-start="1472" data-end="1484">includes()</code></h3>
+<p data-start="1485" data-end="1500">&#128073; true / false</p>
+<pre class="overflow-visible! px-0!" data-start="1502" data-end="1595"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-keyword">const</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>];
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(arr.<span class="hljs-title function_">includes</span>(<span class="hljs-number">2</span>));
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(arr.<span class="hljs-title function_">includes</span>(<span class="hljs-number">5</span>));
+</code></div></div></pre>
+<p data-start="1597" data-end="1608"><strong data-start="1597" data-end="1608">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="1609" data-end="1627"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!"><span class="hljs-literal">true</span>
+<span class="hljs-literal">false</span>
+</code></div></div></pre>
+<hr data-start="1629" data-end="1632">
+<h3 data-start="1634" data-end="1650">8&#65039;&#8419; <code data-start="1642" data-end="1650">some()</code></h3>
+<p data-start="1651" data-end="1686">&#128073; At least <strong data-start="1663" data-end="1678">ONE element</strong> matches</p>
+<pre class="overflow-visible! px-0!" data-start="1688" data-end="1760"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-keyword">const</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>];
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(arr.<span class="hljs-title function_">some</span>(<span class="hljs-function"><span class="hljs-params">num</span></span> =&gt; num &gt; <span class="hljs-number">2</span>));
+</code></div></div></pre>
+<p data-start="1762" data-end="1773"><strong data-start="1762" data-end="1773">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="1774" data-end="1786"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!"><span class="hljs-literal">true</span>
+</code></div></div></pre>
+<hr data-start="1788" data-end="1791">
+<h3 data-start="1793" data-end="1810">9&#65039;&#8419; <code data-start="1801" data-end="1810">every()</code></h3>
+<p data-start="1811" data-end="1841">&#128073; <strong data-start="1814" data-end="1830">ALL elements</strong> must match</p>
+<pre class="overflow-visible! px-0!" data-start="1843" data-end="1922"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-keyword">const</span> arr = [<span class="hljs-number">2</span>, <span class="hljs-number">4</span>, <span class="hljs-number">6</span>];
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(arr.<span class="hljs-title function_">every</span>(<span class="hljs-function"><span class="hljs-params">num</span></span> =&gt; num % <span class="hljs-number">2</span> === <span class="hljs-number">0</span>));
+</code></div></div></pre>
+<p data-start="1924" data-end="1935"><strong data-start="1924" data-end="1935">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="1936" data-end="1948"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!"><span class="hljs-literal">true</span>
+</code></div></div></pre>
+<hr data-start="1950" data-end="1953">
+<h2 data-start="1955" data-end="1992">&#9986;&#65039; ADD / REMOVE (Mutates Array &#9888;&#65039;)</h2>
+<h3 data-start="1994" data-end="2009">&#128287; <code data-start="2001" data-end="2009">push()</code></h3>
+<p data-start="2010" data-end="2023">&#128073; Add at end</p>
+<pre class="overflow-visible! px-0!" data-start="2025" data-end="2085"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-keyword">const</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>];
+arr.<span class="hljs-title function_">push</span>(<span class="hljs-number">3</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(arr);
+</code></div></div></pre>
+<p data-start="2087" data-end="2098"><strong data-start="2087" data-end="2098">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="2099" data-end="2116"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!">[<span class="hljs-meta">1, 2, 3</span>]
+</code></div></div></pre>
+<hr data-start="2118" data-end="2121">
+<h3 data-start="2123" data-end="2141">1&#65039;&#8419;1&#65039;&#8419; <code data-start="2134" data-end="2141">pop()</code></h3>
+<p data-start="2142" data-end="2160">&#128073; Remove from end</p>
+<pre class="overflow-visible! px-0!" data-start="2162" data-end="2223"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-keyword">const</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>];
+arr.<span class="hljs-title function_">pop</span>();
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(arr);
+</code></div></div></pre>
+<p data-start="2225" data-end="2236"><strong data-start="2225" data-end="2236">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="2237" data-end="2251"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!">[<span class="hljs-meta">1, 2</span>]
+</code></div></div></pre>
+<hr data-start="2253" data-end="2256">
+<h3 data-start="2258" data-end="2278">1&#65039;&#8419;2&#65039;&#8419; <code data-start="2269" data-end="2278">shift()</code></h3>
+<p data-start="2279" data-end="2299">&#128073; Remove from start</p>
+<pre class="overflow-visible! px-0!" data-start="2301" data-end="2364"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-keyword">const</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>];
+arr.<span class="hljs-title function_">shift</span>();
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(arr);
+</code></div></div></pre>
+<p data-start="2366" data-end="2377"><strong data-start="2366" data-end="2377">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="2378" data-end="2392"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!">[<span class="hljs-meta">2, 3</span>]
+</code></div></div></pre>
+<hr data-start="2394" data-end="2397">
+<h3 data-start="2399" data-end="2421">1&#65039;&#8419;3&#65039;&#8419; <code data-start="2410" data-end="2421">unshift()</code></h3>
+<p data-start="2422" data-end="2437">&#128073; Add at start</p>
+<pre class="overflow-visible! px-0!" data-start="2439" data-end="2502"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-keyword">const</span> arr = [<span class="hljs-number">2</span>, <span class="hljs-number">3</span>];
+arr.<span class="hljs-title function_">unshift</span>(<span class="hljs-number">1</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(arr);
+</code></div></div></pre>
+<p data-start="2504" data-end="2515"><strong data-start="2504" data-end="2515">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="2516" data-end="2533"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!">[<span class="hljs-meta">1, 2, 3</span>]
+</code></div></div></pre>
+<hr data-start="2535" data-end="2538">
+<h3 data-start="2540" data-end="2581">1&#65039;&#8419;4&#65039;&#8419; <code data-start="2551" data-end="2561">splice()</code> &#9888;&#65039; (Very important)</h3>
+<p data-start="2582" data-end="2607">&#128073; Add / remove / replace</p>
+<pre class="overflow-visible! px-0!" data-start="2609" data-end="2715"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-keyword">const</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>];
+
+<span class="hljs-comment">// remove 2 elements from index 1</span>
+arr.<span class="hljs-title function_">splice</span>(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(arr);
+</code></div></div></pre>
+<p data-start="2717" data-end="2728"><strong data-start="2717" data-end="2728">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="2729" data-end="2743"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!">[<span class="hljs-meta">1, 4</span>]
+</code></div></div></pre>
+<hr data-start="2745" data-end="2748">
+<h2 data-start="2750" data-end="2775">&#129513; NON-MUTATING (Safe)</h2>
+<h3 data-start="2777" data-end="2797">1&#65039;&#8419;5&#65039;&#8419; <code data-start="2788" data-end="2797">slice()</code></h3>
+<p data-start="2798" data-end="2821">&#128073; Copies part of array</p>
+<pre class="overflow-visible! px-0!" data-start="2823" data-end="2912"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-keyword">const</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>];
+
+<span class="hljs-keyword">const</span> result = arr.<span class="hljs-title function_">slice</span>(<span class="hljs-number">1</span>, <span class="hljs-number">3</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(result);
+</code></div></div></pre>
+<p data-start="2914" data-end="2925"><strong data-start="2914" data-end="2925">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="2926" data-end="2940"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!">[<span class="hljs-meta">2, 3</span>]
+</code></div></div></pre>
+<hr data-start="2942" data-end="2945">
+<h3 data-start="2947" data-end="2968">1&#65039;&#8419;6&#65039;&#8419; <code data-start="2958" data-end="2968">concat()</code></h3>
+<p data-start="2969" data-end="2984">&#128073; Merge arrays</p>
+<pre class="overflow-visible! px-0!" data-start="2986" data-end="3058"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-keyword">const</span> a = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>];
+<span class="hljs-keyword">const</span> b = [<span class="hljs-number">3</span>, <span class="hljs-number">4</span>];
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(a.<span class="hljs-title function_">concat</span>(b));
+</code></div></div></pre>
+<p data-start="3060" data-end="3071"><strong data-start="3060" data-end="3071">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="3072" data-end="3092"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!">[<span class="hljs-meta">1, 2, 3, 4</span>]
+</code></div></div></pre>
+<hr data-start="3094" data-end="3097">
+<h3 data-start="3099" data-end="3122">1&#65039;&#8419;7&#65039;&#8419; Spread <code data-start="3117" data-end="3122">...</code></h3>
+<p data-start="3123" data-end="3155">&#128073; Modern replacement for concat</p>
+<pre class="overflow-visible! px-0!" data-start="3157" data-end="3239"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-keyword">const</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>];
+<span class="hljs-keyword">const</span> newArr = [...arr, <span class="hljs-number">4</span>];
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(newArr);
+</code></div></div></pre>
+<p data-start="3241" data-end="3252"><strong data-start="3241" data-end="3252">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="3253" data-end="3273"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!">[<span class="hljs-meta">1, 2, 3, 4</span>]
+</code></div></div></pre>
+<hr data-start="3275" data-end="3278">
+<h2 data-start="3280" data-end="3294">&#128256; ORDERING</h2>
+<h3 data-start="3296" data-end="3315">1&#65039;&#8419;8&#65039;&#8419; <code data-start="3307" data-end="3315">sort()</code></h3>
+<p data-start="3316" data-end="3343">&#128073; Default = string sort &#128565;</p>
+<pre class="overflow-visible! px-0!" data-start="3345" data-end="3425"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-keyword">const</span> arr = [<span class="hljs-number">10</span>, <span class="hljs-number">5</span>, <span class="hljs-number">20</span>];
+
+arr.<span class="hljs-title function_">sort</span>(<span class="hljs-function">(<span class="hljs-params">a, b</span></span>) =&gt; a - b);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(arr);
+</code></div></div></pre>
+<p data-start="3427" data-end="3438"><strong data-start="3427" data-end="3438">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="3439" data-end="3458"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!">[<span class="hljs-meta">5, 10, 20</span>]
+</code></div></div></pre>
+<hr data-start="3460" data-end="3463">
+<h3 data-start="3465" data-end="3487">1&#65039;&#8419;9&#65039;&#8419; <code data-start="3476" data-end="3487">reverse()</code></h3>
+<pre class="overflow-visible! px-0!" data-start="3489" data-end="3555"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-keyword">const</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>];
+
+arr.<span class="hljs-title function_">reverse</span>();
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(arr);
+</code></div></div></pre>
+<p data-start="3557" data-end="3568"><strong data-start="3557" data-end="3568">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="3569" data-end="3586"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!">[<span class="hljs-meta">3, 2, 1</span>]
+</code></div></div></pre>
+<hr data-start="3588" data-end="3591">
+<h2 data-start="3593" data-end="3606">&#129504; UTILITY</h2>
+<h3 data-start="3608" data-end="3627">2&#65039;&#8419;0&#65039;&#8419; <code data-start="3619" data-end="3627">join()</code></h3>
+<p data-start="3628" data-end="3654">&#128073; Convert array to string</p>
+<pre class="overflow-visible! px-0!" data-start="3656" data-end="3726"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-keyword">const</span> arr = [<span class="hljs-string">"Hello"</span>, <span class="hljs-string">"World"</span>];
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(arr.<span class="hljs-title function_">join</span>(<span class="hljs-string">" "</span>));
+</code></div></div></pre>
+<p data-start="3728" data-end="3739"><strong data-start="3728" data-end="3739">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="3740" data-end="3759"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!"><span class="hljs-attribute">Hello</span> World
+</code></div></div></pre>
+<hr data-start="3761" data-end="3764">
+<h3 data-start="3766" data-end="3785">2&#65039;&#8419;1&#65039;&#8419; <code data-start="3777" data-end="3785">flat()</code></h3>
+<p data-start="3786" data-end="3811">&#128073; Flattens nested arrays</p>
+<pre class="overflow-visible! px-0!" data-start="3813" data-end="3876"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-keyword">const</span> arr = [<span class="hljs-number">1</span>, [<span class="hljs-number">2</span>, [<span class="hljs-number">3</span>]]];
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(arr.<span class="hljs-title function_">flat</span>(<span class="hljs-number">2</span>));
+</code></div></div></pre>
+<p data-start="3878" data-end="3889"><strong data-start="3878" data-end="3889">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="3890" data-end="3907"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!">[<span class="hljs-meta">1, 2, 3</span>]
+</code></div></div></pre>
+<hr data-start="3909" data-end="3912">
+<h3 data-start="3914" data-end="3939">2&#65039;&#8419;2&#65039;&#8419; <code data-start="3925" data-end="3939">Array.from()</code></h3>
+<p data-start="3940" data-end="3968">&#128073; Convert iterable to array</p>
+<pre class="overflow-visible! px-0!" data-start="3970" data-end="4010"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-js"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">Array</span>.<span class="hljs-title function_">from</span>(<span class="hljs-string">"JS"</span>));
+</code></div></div></pre>
+<p data-start="4012" data-end="4023"><strong data-start="4012" data-end="4023">Output:</strong></p>
+<pre class="overflow-visible! px-0!" data-start="4024" data-end="4042"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!"><span class="hljs-selector-attr">[<span class="hljs-string">"J"</span></span>, <span class="hljs-string">"S"</span>]</code></div></div></pre></body></html>
